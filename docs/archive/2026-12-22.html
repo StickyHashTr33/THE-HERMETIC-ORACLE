@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermetic Oracle &mdash; December 22, 2026</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #c9a84c;
+  --gold-bright: #f0c040;
+  --gold-dim: rgba(201,168,76,0.3);
+  --crimson: #8b1a1a;
+  --crimson-bright: #c41e3a;
+  --silver: #b0b8c0;
+  --bg: #07070f;
+  --bg2: #0d0a14;
+  --bg3: #13101e;
+  --card: rgba(255,255,255,0.035);
+  --card-hover: rgba(255,255,255,0.055);
+  --border: rgba(201,168,76,0.22);
+  --border-bright: rgba(201,168,76,0.5);
+  --text: #d4cfc4;
+  --muted: #7a7060;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(180deg, #04030a 0%, #0a0718 40%, #0d0a1f 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  color: var(--silver);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.75rem;
+}
+.hero-location {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+}
+
+/* ─── MAIN LAYOUT ─────────────────────────────────────── */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ─── CONVERGENCE SCORE ───────────────────────────────── */
+.convergence-wrap {
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.convergence-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, #f0c040, #c9a84c, #e8b830);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.convergence-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.tier-badge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.3rem 1.2rem;
+  border: 1px solid var(--gold);
+  border-radius: 2rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.convergence-breakdown {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.breakdown-item {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+}
+
+/* ─── OVERRIDE BANNER ─────────────────────────────────── */
+.override-banner {
+  background: linear-gradient(135deg, rgba(139,26,26,0.35), rgba(196,30,58,0.15));
+  border: 1px solid rgba(196,30,58,0.5);
+  border-left: 4px solid var(--crimson-bright);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+.override-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--crimson-bright);
+  margin-bottom: 0.4rem;
+}
+.override-meta {
+  font-size: 0.78rem;
+  color: var(--silver);
+  margin-bottom: 0.5rem;
+}
+.override-msg {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-style: italic;
+}
+
+/* ─── CARDS ───────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── THREE PILLARS ───────────────────────────────────── */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 600px) {
+  .pillars-grid { grid-template-columns: 1fr; }
+}
+.pillar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+}
+.pillar-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.pillar-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.pillar-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.1em;
+}
+.pillar-main {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.pillar-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.pillar-detail {
+  font-size: 0.72rem;
+  color: var(--silver);
+  margin-top: 0.3rem;
+}
+
+/* ─── PARAM GRIDS ─────────────────────────────────────── */
+.param-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (max-width: 500px) {
+  .param-grid { grid-template-columns: 1fr; }
+}
+.param-item { }
+.param-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.param-value {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.param-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+/* ─── TWO-COL CARDS ROW ───────────────────────────────── */
+.two-col-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 600px) {
+  .two-col-row { grid-template-columns: 1fr; }
+}
+
+/* ─── SOLAR/LUNAR ITEMS ───────────────────────────────── */
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.82rem;
+}
+.time-row:last-child { border-bottom: none; }
+.time-label { color: var(--muted); }
+.time-value { font-family: 'Cinzel', serif; color: var(--text); }
+.time-row.primary .time-label { color: var(--gold); }
+.time-row.primary .time-value { color: var(--gold-bright); }
+.hour-practice { color: var(--muted); font-family: 'Raleway', sans-serif; font-size: 0.82em; }
+.pdot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; vertical-align:middle; box-shadow:0 0 4px currentColor; }
+.hour-row { transition: background 0.3s, border-color 0.3s; border-left: 2px solid transparent; padding-left: 6px; }
+.hour-row.current-hour {
+  background: linear-gradient(90deg, rgba(240,192,64,0.14), rgba(240,192,64,0.02));
+  border-left: 2px solid var(--gold-bright);
+}
+.hour-row.current-hour .time-value,
+.hour-row.current-hour .hour-practice { color: var(--gold-bright); }
+.now-banner {
+  margin: 0.5rem 0 0.2rem; padding: 0.55rem 0.8rem; border-radius: 6px;
+  background: rgba(240,192,64,0.08); border: 1px solid var(--gold-dim);
+  color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 0.92rem;
+  text-align: center; letter-spacing: 0.02em;
+}
+
+/* ─── SECTION HEADERS ─────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0 1.25rem;
+}
+.section-header::before,
+.section-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-header::before { max-width: 2rem; }
+.section-numeral {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--crimson-bright);
+  white-space: nowrap;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ─── SECTION CONTENT ─────────────────────────────────── */
+.section-content p {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+.section-content p:last-child { margin-bottom: 0; }
+
+/* ─── VISUALIZATION / HALL ────────────────────────────── */
+.gateway-card {
+  background: linear-gradient(135deg, rgba(13,10,20,0.95), rgba(20,14,32,0.95));
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+.gateway-card p {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--silver);
+  font-style: italic;
+}
+.gateway-card p + p { margin-top: 0.75rem; }
+
+/* ─── MANTRA DISPLAY ──────────────────────────────────── */
+.mantra-line {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 1.25rem;
+  background: rgba(201,168,76,0.06);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+
+/* ─── HERMETIC FORMULA ────────────────────────────────── */
+.formula-box {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: var(--gold);
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-top: 0.75rem;
+}
+.formula-key {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* ─── ORACLE REPORT ───────────────────────────────────── */
+.oracle-section {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.oracle-section:last-child { border-bottom: none; }
+.oracle-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--crimson-bright);
+  margin-bottom: 0.4rem;
+}
+.oracle-text {
+  font-size: 0.87rem;
+  color: var(--text);
+  line-height: 1.8;
+}
+.transmission-text {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: var(--gold-bright);
+  font-style: italic;
+}
+
+/* ─── SHIELD / SEAL ───────────────────────────────────── */
+.seal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 600px) { .seal-row { grid-template-columns: 1fr; } }
+
+/* ─── FREQUENCY PILL ──────────────────────────────────── */
+.freq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid var(--gold-dim);
+  border-radius: 2rem;
+  padding: 0.25rem 0.75rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  color: var(--gold);
+}
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+}
+.footer-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+.footer-time {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO HEADER -->
+<div class="hero">
+  <div class="hero-eyebrow">Hermetic Oracle Engine &bull; Unified Synthesis</div>
+  <div class="hero-title">THE HERMETIC ORACLE</div>
+  <div class="hero-subtitle">TUESDAY &bull; DECEMBER 22, 2026</div>
+  <div class="hero-location">&#x2609; San Antonio, TX &nbsp;&bull;&nbsp; Day Ruler: Mars &nbsp;&bull;&nbsp; Iron &bull; Fire</div>
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- CONVERGENCE SCORE -->
+  <div class="convergence-wrap">
+    <div class="convergence-num" style="color:#f0c040">97</div>
+    <div class="convergence-label">CONVERGENCE SCORE / 100</div>
+    <div class="tier-badge" style="color:#f0c040;border-color:#f0c040">&#9889; APEX</div>
+    <div class="convergence-breakdown"><span class="breakdown-item">Full Moon surge (+20)</span><span class="breakdown-item">Hour ruler matches day ruler (+10)</span><span class="breakdown-item">Override active: FULL MOON CORRESPONDENCE (+17)</span></div>
+  </div>
+
+  
+    <div class="override-banner">
+      <div class="override-title">&#9889; CELESTIAL OVERRIDE &mdash; FULL MOON CORRESPONDENCE</div>
+      <div class="override-meta">Target: Mars & Luna &nbsp;|&nbsp; Law: Correspondence &nbsp;|&nbsp; Override Frequency: 528 Hz</div>
+      <div class="override-msg">Subconscious channels are saturated. Prioritize emotional alchemical transmutation.</div>
+    </div>
+
+  <!-- THREE PILLARS (Oracle2 Architecture) -->
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-num">PILLAR I</div>
+      <div class="pillar-icon">&#9728;</div>
+      <div class="pillar-name">SKY GEOMETRY</div>
+      <div class="pillar-main">Zenith: Mercury</div>
+      <div class="pillar-detail">Ascendant: Saturn</div>
+      <div class="pillar-sub">What is literally above you</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">PILLAR II</div>
+      <div class="pillar-icon">&#8987;</div>
+      <div class="pillar-name">PLANETARY HOUR</div>
+      <div class="pillar-main" id="ph-ruler">Ruler: Mars</div>
+      <div class="pillar-detail" id="ph-detail">Hour #8 &bull; Day &bull; 9 min remaining</div>
+      <div class="pillar-sub">Day ruler: Mars</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">PILLAR III</div>
+      <div class="pillar-icon">&#9790;</div>
+      <div class="pillar-name">LUNAR MANSION</div>
+      <div class="pillar-main">#6: Al-Hana</div>
+      <div class="pillar-detail">The Little Star</div>
+      <div class="pillar-sub">Friendship, partnership, alliance</div>
+    </div>
+  </div>
+
+  <!-- PLANETARY PARAMETERS -->
+  <div class="card">
+    <div class="card-title">Planetary Parameters</div>
+    <div class="param-grid">
+      <div class="param-item">
+        <div class="param-label">Ruler</div>
+        <div class="param-value">Mars (Day) &bull; Mars (Hour)</div>
+      </div>
+      <div class="param-item">
+        <div class="param-label">Metal &bull; Element</div>
+        <div class="param-value">Iron &bull; Fire</div>
+      </div>
+      <div class="param-item">
+        <div class="param-label">Hermetic Principle</div>
+        <div class="param-value">Vibration</div>
+      </div>
+      <div class="param-item">
+        <div class="param-label">Solfeggio Frequency</div>
+        <div class="param-value"><span class="freq-pill">&#9835; 528 Hz</span></div>
+      </div>
+      <div class="param-item">
+        <div class="param-label">Word of Power</div>
+        <div class="param-value">ARES-KHEM</div>
+      </div>
+      <div class="param-item">
+        <div class="param-label">Sacred Vowel &bull; Chakra</div>
+        <div class="param-value">Omicron (o) &bull; Navel (Manipura)</div>
+        <div class="param-note">Fires kinetic drive; galvanizes action and courage</div>
+      </div>
+      <div class="param-item">
+        <div class="param-label">Chakra Circuit</div>
+        <div class="param-value">Root (Muladhara) + Navel</div>
+        <div class="param-note">Seat of kinetic force and grounded martial action</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUMEROLOGY -->
+  <div class="card">
+    <div class="card-title">Esoteric Numerology</div>
+    <div class="param-grid">
+      <div class="param-item">
+        <div class="param-label">Calendar Numerology</div>
+        <div class="param-value">8 &mdash; Build/Destroy</div>
+        <div class="param-note">Dual nature of creation — dissolution preceding construction</div>
+      </div>
+      <div class="param-item">
+        <div class="param-label">Base Number (Day of Month)</div>
+        <div class="param-value">22 &mdash; Master Builder</div>
+        <div class="param-note">Master Number — the architect who builds with cosmic law</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLAR / LUNAR -->
+  <div class="two-col-row">
+    <div class="card">
+      <div class="card-title">Solar Activation Windows</div>
+      <div class="time-row"><span class="time-label">Astronomical Dawn</span><span class="time-value">05:59 AM CST</span></div>
+      <div class="time-row"><span class="time-label">Nautical Twilight</span><span class="time-value">06:28 AM CST</span></div>
+      <div class="time-row"><span class="time-label">Civil Twilight</span><span class="time-value">06:58 AM CST</span></div>
+      <div class="time-row primary"><span class="time-label">&#9733; Sunrise (Primary Window)</span><span class="time-value">07:24 AM CST</span></div>
+      <div class="time-row"><span class="time-label">Solar Noon</span><span class="time-value">12:32 PM CST</span></div>
+      <div class="time-row"><span class="time-label">Sunset</span><span class="time-value">05:40 PM CST</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Lunar Status</div>
+      <div class="time-row primary"><span class="time-label">Phase</span><span class="time-value">Waxing Gibbous</span></div>
+      <div class="time-row"><span class="time-label">Illumination</span><span class="time-value">97.6%</span></div>
+      <div class="time-row"><span class="time-label">Age</span><span class="time-value">13.8 days</span></div>
+      <div class="time-row"><span class="time-label">Ecliptic Longitude</span><span class="time-value">73.6&#176;</span></div>
+      <div class="time-row"><span class="time-label">Moonrise</span><span class="time-value">04:13 PM CST</span></div>
+      <div class="time-row"><span class="time-label">Moonset</span><span class="time-value">07:08 AM CST</span></div>
+    </div>
+  </div>
+
+  <!-- PLANET POSITIONS -->
+  <div class="card">
+    <div class="card-title">Live Planet Positions &bull; San Antonio, TX</div>
+    <div class="time-row"><span class="time-label">Moon</span><span class="time-value">Below · Alt -21.0° · Az 40.2°</span></div><div class="time-row"><span class="time-label">Mercury</span><span class="time-value">Above · Alt 29.3° · Az 210.9°</span></div><div class="time-row"><span class="time-label">Venus</span><span class="time-value">Above · Alt 9.2° · Az 249.1°</span></div><div class="time-row"><span class="time-label">Mars</span><span class="time-value">Below · Alt -29.4° · Az 304.9°</span></div><div class="time-row"><span class="time-label">Jupiter</span><span class="time-value">Below · Alt -35.5° · Az 316.8°</span></div><div class="time-row"><span class="time-label">Saturn</span><span class="time-value">Above · Alt 14.4° · Az 97.2°</span></div>
+  </div>
+
+  <!-- PLANETARY HOURS SCHEDULE (compass) -->
+  <div class="card">
+    <div class="card-title">Hermetic Compass — Hourly Practice</div>
+    <div id="now-hour" class="now-banner">Locating current hour&hellip;</div>
+    <div class="two-col-row" style="margin-top:0.4rem">
+      <div>
+        <div class="param-label" style="margin-bottom:0.4rem">&#9728; Day Hours</div>
+        <div class="time-row hour-row" id="hr-0"><span class="time-label"><span class="pdot" style="background:#d6564a"></span>7:24 AM – 8:15 AM</span><span class="time-value">Mars · <span class="hour-practice">Energy & Courage</span></span></div><div class="time-row hour-row" id="hr-1"><span class="time-label"><span class="pdot" style="background:#f0c040"></span>8:15 AM – 9:07 AM</span><span class="time-value">Sun · <span class="hour-practice">Vitality & Purpose</span></span></div><div class="time-row hour-row" id="hr-2"><span class="time-label"><span class="pdot" style="background:#5fc98a"></span>9:07 AM – 9:58 AM</span><span class="time-value">Venus · <span class="hour-practice">Love & Beauty</span></span></div><div class="time-row hour-row" id="hr-3"><span class="time-label"><span class="pdot" style="background:#e08a3c"></span>9:58 AM – 10:49 AM</span><span class="time-value">Mercury · <span class="hour-practice">Mind & Communication</span></span></div><div class="time-row hour-row" id="hr-4"><span class="time-label"><span class="pdot" style="background:#b8c0d6"></span>10:49 AM – 11:41 AM</span><span class="time-value">Moon · <span class="hour-practice">Rest & Intuition</span></span></div><div class="time-row hour-row" id="hr-5"><span class="time-label"><span class="pdot" style="background:#8a86b8"></span>11:41 AM – 12:32 PM</span><span class="time-value">Saturn · <span class="hour-practice">Structure & Discipline</span></span></div><div class="time-row hour-row" id="hr-6"><span class="time-label"><span class="pdot" style="background:#5a8fd6"></span>12:32 PM – 1:24 PM</span><span class="time-value">Jupiter · <span class="hour-practice">Growth & Gratitude</span></span></div><div class="time-row hour-row" id="hr-7"><span class="time-label"><span class="pdot" style="background:#d6564a"></span>1:24 PM – 2:15 PM</span><span class="time-value">Mars · <span class="hour-practice">Energy & Courage</span></span></div><div class="time-row hour-row" id="hr-8"><span class="time-label"><span class="pdot" style="background:#f0c040"></span>2:15 PM – 3:06 PM</span><span class="time-value">Sun · <span class="hour-practice">Vitality & Purpose</span></span></div><div class="time-row hour-row" id="hr-9"><span class="time-label"><span class="pdot" style="background:#5fc98a"></span>3:06 PM – 3:58 PM</span><span class="time-value">Venus · <span class="hour-practice">Love & Beauty</span></span></div><div class="time-row hour-row" id="hr-10"><span class="time-label"><span class="pdot" style="background:#e08a3c"></span>3:58 PM – 4:49 PM</span><span class="time-value">Mercury · <span class="hour-practice">Mind & Communication</span></span></div><div class="time-row hour-row" id="hr-11"><span class="time-label"><span class="pdot" style="background:#b8c0d6"></span>4:49 PM – 5:40 PM</span><span class="time-value">Moon · <span class="hour-practice">Rest & Intuition</span></span></div>
+      </div>
+      <div>
+        <div class="param-label" style="margin-bottom:0.4rem">&#127756; Night Hours</div>
+        <div class="time-row hour-row" id="hr-12"><span class="time-label"><span class="pdot" style="background:#8a86b8"></span>5:40 PM – 6:49 PM</span><span class="time-value">Saturn · <span class="hour-practice">Structure & Discipline</span></span></div><div class="time-row hour-row" id="hr-13"><span class="time-label"><span class="pdot" style="background:#5a8fd6"></span>6:49 PM – 7:58 PM</span><span class="time-value">Jupiter · <span class="hour-practice">Growth & Gratitude</span></span></div><div class="time-row hour-row" id="hr-14"><span class="time-label"><span class="pdot" style="background:#d6564a"></span>7:58 PM – 9:06 PM</span><span class="time-value">Mars · <span class="hour-practice">Energy & Courage</span></span></div><div class="time-row hour-row" id="hr-15"><span class="time-label"><span class="pdot" style="background:#f0c040"></span>9:06 PM – 10:15 PM</span><span class="time-value">Sun · <span class="hour-practice">Vitality & Purpose</span></span></div><div class="time-row hour-row" id="hr-16"><span class="time-label"><span class="pdot" style="background:#5fc98a"></span>10:15 PM – 11:24 PM</span><span class="time-value">Venus · <span class="hour-practice">Love & Beauty</span></span></div><div class="time-row hour-row" id="hr-17"><span class="time-label"><span class="pdot" style="background:#e08a3c"></span>11:24 PM – 12:32 AM</span><span class="time-value">Mercury · <span class="hour-practice">Mind & Communication</span></span></div><div class="time-row hour-row" id="hr-18"><span class="time-label"><span class="pdot" style="background:#b8c0d6"></span>12:32 AM – 1:41 AM</span><span class="time-value">Moon · <span class="hour-practice">Rest & Intuition</span></span></div><div class="time-row hour-row" id="hr-19"><span class="time-label"><span class="pdot" style="background:#8a86b8"></span>1:41 AM – 2:50 AM</span><span class="time-value">Saturn · <span class="hour-practice">Structure & Discipline</span></span></div><div class="time-row hour-row" id="hr-20"><span class="time-label"><span class="pdot" style="background:#5a8fd6"></span>2:50 AM – 3:58 AM</span><span class="time-value">Jupiter · <span class="hour-practice">Growth & Gratitude</span></span></div><div class="time-row hour-row" id="hr-21"><span class="time-label"><span class="pdot" style="background:#d6564a"></span>3:58 AM – 5:07 AM</span><span class="time-value">Mars · <span class="hour-practice">Energy & Courage</span></span></div><div class="time-row hour-row" id="hr-22"><span class="time-label"><span class="pdot" style="background:#f0c040"></span>5:07 AM – 6:16 AM</span><span class="time-value">Sun · <span class="hour-practice">Vitality & Purpose</span></span></div><div class="time-row hour-row" id="hr-23"><span class="time-label"><span class="pdot" style="background:#5fc98a"></span>6:16 AM – 7:25 AM</span><span class="time-value">Venus · <span class="hour-practice">Love & Beauty</span></span></div>
+      </div>
+    </div>
+    <div class="card-title" style="margin-top:1.2rem">&#10024; Key Hours</div>
+    <div class="time-row primary"><span class="time-label">💛 Venus (Love / Beauty)</span><span class="time-value">9:07 AM–9:58 AM, 3:06 PM–3:58 PM, 10:15 PM–11:24 PM, 6:16 AM–7:25 AM</span></div><div class="time-row"><span class="time-label">🪐 Saturn (Structure)</span><span class="time-value">11:41 AM–12:32 PM, 5:40 PM–6:49 PM, 1:41 AM–2:50 AM</span></div>
+    <div class="card-title" style="margin-top:1.2rem">Day Ruler &mdash; Mars</div>
+    <div class="param-grid"><div class="param-item"><div class="param-label">Practice</div><div class="param-value">🔥 Energy & Courage</div></div><div class="param-item"><div class="param-label">Frequency &bull; Vowel</div><div class="param-value"><span class="freq-pill">&#9835; 417 Hz</span></div><div class="param-note">Omicron (o) — strong</div></div><div class="param-item" style="grid-column:1/-1"><div class="param-label">Today's Working</div><div class="param-value" style="font-family:'Raleway',sans-serif;font-weight:400">Move the body or tackle the task you've been avoiding. One brave act, done cleanly.</div></div><div class="param-item" style="grid-column:1/-1"><div class="param-label">Affirmation</div><div class="param-value" style="font-style:italic">&ldquo;My will is a steady flame. I act, and it is done.&rdquo;</div></div></div>
+    <div class="param-note" style="margin-top:0.8rem;text-align:center">Move with the hours, not against them. Every planet serves the whole.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Living Sky &bull; Real Positions Now</div>
+    <div class="two-col-row" style="margin-top:0.4rem">
+      <div>
+        <div class="param-label" style="margin-bottom:0.4rem">Signs &amp; Degrees</div>
+        <div class="time-row"><span class="time-label"><span class="pdot" style="background:#f0c040"></span>Sun</span><span class="time-value">♑ Capricorn 0.6&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#b8c0d6"></span>Moon</span><span class="time-value">♊ Gemini 13.2&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#e08a3c"></span>Mercury</span><span class="time-value">♐ Sagittarius 25.0&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#5fc98a"></span>Venus</span><span class="time-value">♏ Scorpio 14.3&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#d6564a"></span>Mars</span><span class="time-value">♍ Virgo 8.0&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#5a8fd6"></span>Jupiter <span style="color:#d6564a;font-size:0.85em" title="retrograde">&#8478;</span></span><span class="time-value">♌ Leo 26.5&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#8a86b8"></span>Saturn</span><span class="time-value">♈ Aries 7.7&deg;</span></div>
+      </div>
+      <div>
+        <div class="param-label" style="margin-bottom:0.4rem">Active Aspects</div>
+        <div class="time-row"><span class="time-label">Mercury △ Jupiter</span><span class="time-value">Trine &middot; 1.5&deg; orb</span></div><div class="time-row"><span class="time-label">Sun △ Jupiter</span><span class="time-value">Trine &middot; 4.1&deg; orb</span></div><div class="time-row"><span class="time-label">Moon □ Mars</span><span class="time-value">Square &middot; 5.2&deg; orb</span></div><div class="time-row"><span class="time-label">Sun ☌ Mercury</span><span class="time-value">Conjunction &middot; 5.6&deg; orb</span></div>
+      </div>
+    </div>
+    <div class="param-note" style="margin-top:0.7rem">Retrograde: Jupiter</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Natal Transits &bull; Today's Sky to Your Chart</div>
+    <div class="param-note" style="margin-bottom:0.6rem">Natal chart: Sun ♉&nbsp;&nbsp;Moon ♏&nbsp;&nbsp;Mercury ♊&nbsp;&nbsp;Venus ♊&nbsp;&nbsp;Mars ♉&nbsp;&nbsp;Jupiter ♎&nbsp;&nbsp;Saturn ♎</div>
+    <div class="time-row primary"><span class="time-label">Ascendant (Rising)</span><span class="time-value">♌ Leo 29.2&deg;</span></div><div class="time-row"><span class="time-label">Midheaven (MC)</span><span class="time-value">♉ Taurus 26.9&deg;</span></div>
+    <div class="card-title" style="margin-top:1rem">Transits</div>
+    <div class="time-row"><span class="time-label"><span class="pdot" style="background:#8a86b8"></span>Saturn ⚹ natal Venus</span><span class="time-value">Sextile &middot; 0.1&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#f0c040"></span>Sun □ natal Jupiter</span><span class="time-value">Square &middot; 0.2&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#d6564a"></span>Mars □ natal Venus</span><span class="time-value">Square &middot; 0.4&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#5a8fd6"></span>Jupiter □ natal Sun</span><span class="time-value">Square &middot; 0.5&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#5fc98a"></span>Venus ☌ natal Moon</span><span class="time-value">Conjunction &middot; 0.7&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#5fc98a"></span>Venus ☍ natal Mars</span><span class="time-value">Opposition &middot; 2.6&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#f0c040"></span>Sun □ natal Saturn</span><span class="time-value">Square &middot; 2.9&deg;</span></div><div class="time-row"><span class="time-label"><span class="pdot" style="background:#b8c0d6"></span>Moon ☌ natal Mercury</span><span class="time-value">Conjunction &middot; 3.8&deg;</span></div>
+    <div class="param-note" style="margin-top:0.7rem">Tightest orbs first &mdash; these are the day's most personal currents.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Patterns &bull; Looking Back to Look Ahead</div>
+    <div class="param-grid">
+      <div class="param-item"><div class="param-label">Days Recorded</div>
+        <div class="param-value">142</div></div>
+      <div class="param-item"><div class="param-label">Current Streak</div>
+        <div class="param-value">2 days</div></div>
+      <div class="param-item"><div class="param-label">Avg Convergence</div>
+        <div class="param-value">63.0 / 100</div></div>
+      <div class="param-item"><div class="param-label">Peak Convergence</div>
+        <div class="param-value">100 / 100</div>
+        <div class="param-note">2026-08-27</div></div>
+      <div class="param-item"><div class="param-label">Most Common Tier</div>
+        <div class="param-value">BASELINE</div></div>
+    </div>
+    <div class="card-title" style="margin-top:1rem">Moon Phase Distribution</div>
+    <div class="time-row"><span class="time-label">Waning Crescent</span><span class="time-value">29</span></div><div class="time-row"><span class="time-label">Waxing Crescent</span><span class="time-value">28</span></div><div class="time-row"><span class="time-label">Waxing Gibbous</span><span class="time-value">28</span></div><div class="time-row"><span class="time-label">Waning Gibbous</span><span class="time-value">24</span></div>
+    <div class="param-note" style="margin-top:0.7rem">Grows richer each day. Full data: <code>docs/data/history.jsonl</code></div>
+  </div>
+
+  <!-- ═══ SECTION I: ENERGY FORECAST ═══ -->
+  <div class="section-header">
+    <span class="section-numeral">I</span>
+    <span class="section-title">ENERGY FORECAST &mdash; PLANNING THE DAY</span>
+  </div>
+  <div class="card section-content"><p>The Mars‑ruled day opens with fire‑charged intent; the eighth hour still bears Mars’s pulse, so the morning favors decisive action—set a clear aim, then move with the brisk 6‑breaths‑per‑minute rhythm that lets your heart’s field sync to the planet’s kinetic beat. As the Waxing Gibbous Moon swells in Gemini, mental chatter heightens; the Moon‑square‑Mars aspect sparks a tug between head and gut, urging you to speak truth without letting impatience cut the thread of conversation. Mercury’s trine to retrograde Jupiter softens that tension, allowing insight to surface when you pause, so schedule meetings after the 12th hour when the Sun‑conjunct‑Mercury brightens clarity and the Saturn‑Ascendant axis steadies your footing. Your natal chart lights the day with a Saturn‑Venus sextile—steady affection can be built through disciplined service—yet the Sun‑square‑Jupiter and Mars‑square‑Venus transits warn against over‑extending ambition; honor the moment to yield in negotiations, letting the product (β) expand where the active spark (α) would otherwise burn out. Grace lives in the quiet after each spoken word; friction appears when you force outcomes before the Moon’s luminous tide has settled. When the energy shifts, three breaths of OH (as in “go”, short) in the solar plexus and upper abdomen will settle you.</p></div>
+
+  <!-- ═══ SECTION II: SUPREME MATHEMATICS ═══ -->
+  <div class="section-header">
+    <span class="section-numeral">II</span>
+    <span class="section-title">SUPREME MATHEMATICS</span>
+  </div>
+  <div class="card section-content"><p>You stand at a riverbank where a seasoned mason watches a stone bridge being dismantled, each fallen block tumbling into the current before the craftsman lifts a fresh slab and sets it firm on the same span; the river’s pulse mirrors the day’s eight‑fold rhythm—build, destroy, rebuild, repeat—while the mason’s blueprint, a perfect square of twenty‑two interlocking arches, reminds you that every new segment must honor the geometry already laid. As Mars drives the hammer, feel the vibration of each strike reverberate through your chest, the iron fire tempering resolve. When the moon swells, let the discarded stones dissolve into the water, trusting the next stone will settle exactly where the current intends. Read the sky’s tension as the bridge’s two phases: the collapse of the old (α) and the rise of the new (β), each a sine wave opposite yet inseparable, guiding you to rebuild today with disciplined precision.</p></div>
+
+  <!-- ═══ SECTION III: HERMETIC PRINCIPLE ═══ -->
+  <div class="section-header">
+    <span class="section-numeral">III</span>
+    <span class="section-title">THE HERMETIC PRINCIPLE &mdash; VIBRATION</span>
+  </div>
+  <div class="card section-content"><p>You stand at the forge of today, where Mars’ fire beats its drum in the sky and Al‑Hana whispers of alliances; the waxing gibbous swells like a breath held before release. Imagine the sine‑wave of the Men‑Comp: α(t) rises, then β(t) falls exactly opposite, a single pulse of hot‑to‑cold, volatile‑to‑fixed. When the Moon squares Mars, see not clash but the moment the wave flips its phase—your impulse (α) meets its calming echo (β), urging you to temper ambition with measured partnership. The retrograde Jupiter drifts backward, reminding you that the same wave can travel inward, inviting inner review before outward action. As you chant the sacred vowel “o,” feel the vibration rise in the throat, then settle in the navel; the high‑tone awakens the sympathetic spark, the rounded tone draws the parasympathetic tide. In each exhale‑inhale you ride the same sine, building bridges where the sky once seemed divided.</p></div>
+
+  <!-- ═══ SECTION IV: VOWEL & CHANT ═══ -->
+  <div class="section-header">
+    <span class="section-numeral">IV</span>
+    <span class="section-title">YOUR VOWEL &amp; CHANT &mdash; Omicron (o)</span>
+  </div>
+  <div class="card section-content"><p>Place your hands gently over the solar plexus and the upper belly, straighten the spine, and let the mouth round, lips forward, a modest opening. Inhale through the nose for four beats, feeling the air fill the lungs and rise to the heart. As you exhale, voice a short “OH,” letting the sound settle in the warm, compressive glow of your solar plexus, the belly firming like a quiet drum without tension. The vibration of Omicron, tuned to 528 Hz, rolls through the navel chakra, aligning the fire of Mars with the rhythmic pulse of your heart. Continue this breath‑sound cycle seven times, each exhale lasting eight counts, slipping into the natural six breaths‑per‑minute cadence that binds heartbeat, respiration and blood pressure into one coherent wave. You are moving within the eighth hour, Mars’ domain, so the practice sharpens will‑power and burns away lingering doubt. After the seventh breath, pause, then utter the Word of Power once, “ARES‑KHEM,” letting its ancient resonance seal the field. Feel the inner furnace settle, the nervous system quieted, and carry this calibrated fire into the day.</p></div>
+
+  <!-- ═══ SECTION V: TODAY'S MEDITATION ═══ -->
+  <div class="section-header">
+    <span class="section-numeral">V</span>
+    <span class="section-title">TODAY&rsquo;S MEDITATION &mdash; MEMORIZE THIS</span>
+  </div>
+  <div class="card section-content" style="border-left:2px solid var(--gold-dim);padding-left:1.2rem"><p>1. Sit tall, spine straight, palms resting on the solar plexus and upper abdomen, close your eyes, and silently name “Mars, Vibration.”  <br>2. Inhale gently, exhale fully; repeat three times, feeling the weight of your body grounding you.  <br>3. Form a small rounded mouth, lips forward, opening just enough for a short “oh” sound.  <br>4. Inhale for 4 counts, then exhale for 8 counts while sustaining the “oh” (as in “go”), feeling warm compression in the solar plexus and a firm belly without clenching.  <br>5. Continue the 4‑in/8‑out “oh” for seven full cycles.  <br>6. After the seventh exhale, pause in silence for ten seconds, allowing the image of a single vibrating string to surface.  <br>7. Speak the word of power “ARES‑KHEM” once, press your hands firmly to the solar plexus and abdomen, and open your eyes.  <br>8. Carry this mantra through the day: **“I build by releasing, I forge alliances in the fire of my vibration.”**</p></div>
+
+  <!-- ASTRAL SHIELD & SEAL -->
+  <div class="seal-row">
+    <div class="card">
+      <div class="card-title">Astral Shield Protocol</div>
+      <p style="font-size:0.87rem;line-height:1.8;color:var(--silver)">A crimson-iron sphere, surface etched with angular wards of protection, radiating martial heat at every boundary point.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Seal Geometry</div>
+      <p style="font-size:0.87rem;color:var(--silver);margin-bottom:0.75rem">A red upward-pointing arrow (the Mars glyph) inscribed in a circle of iron</p>
+      <div class="card-title" style="margin-top:1rem">Men-Comp &middot; &alpha;/&beta; Equation</div>
+      <div class="formula-box">f²(α,β) = (α + β)² = α² + 2αβ + β²</div>
+      <div class="formula-key">α²=Pure cause, β²=Pure effect, 2αβ=The interaction product — the middle term where cause and effect meet.</div>
+      <div class="formula-key" style="margin-top:0.5rem;font-style:italic;color:var(--gold-dim)">Hot→cold→hot, volatile↔fixed — the harmonic oscillation between α and β that IS vibration.</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-title">Hermetic Oracle Engine &bull; Unified Daily Synthesis</div>
+  <div class="footer-time">Generated: December 22, 2026 at 02:06 PM CST</div>
+</div>
+
+<script>
+(function(){
+  var SCHED = [{i:0,s:1797945874721,e:1797948955679,p:"Mars",t:"Energy & Courage"},{i:1,s:1797948955679,e:1797952036636,p:"Sun",t:"Vitality & Purpose"},{i:2,s:1797952036636,e:1797955117594,p:"Venus",t:"Love & Beauty"},{i:3,s:1797955117594,e:1797958198551,p:"Mercury",t:"Mind & Communication"},{i:4,s:1797958198551,e:1797961279509,p:"Moon",t:"Rest & Intuition"},{i:5,s:1797961279509,e:1797964360466,p:"Saturn",t:"Structure & Discipline"},{i:6,s:1797964360466,e:1797967441424,p:"Jupiter",t:"Growth & Gratitude"},{i:7,s:1797967441424,e:1797970522381,p:"Mars",t:"Energy & Courage"},{i:8,s:1797970522381,e:1797973603339,p:"Sun",t:"Vitality & Purpose"},{i:9,s:1797973603339,e:1797976684296,p:"Venus",t:"Love & Beauty"},{i:10,s:1797976684296,e:1797979765253,p:"Mercury",t:"Mind & Communication"},{i:11,s:1797979765253,e:1797982846211,p:"Moon",t:"Rest & Intuition"},{i:12,s:1797982846211,e:1797986967605,p:"Saturn",t:"Structure & Discipline"},{i:13,s:1797986967605,e:1797991088999,p:"Jupiter",t:"Growth & Gratitude"},{i:14,s:1797991088999,e:1797995210393,p:"Mars",t:"Energy & Courage"},{i:15,s:1797995210393,e:1797999331787,p:"Sun",t:"Vitality & Purpose"},{i:16,s:1797999331787,e:1798003453181,p:"Venus",t:"Love & Beauty"},{i:17,s:1798003453181,e:1798007574575,p:"Mercury",t:"Mind & Communication"},{i:18,s:1798007574575,e:1798011695969,p:"Moon",t:"Rest & Intuition"},{i:19,s:1798011695969,e:1798015817363,p:"Saturn",t:"Structure & Discipline"},{i:20,s:1798015817363,e:1798019938757,p:"Jupiter",t:"Growth & Gratitude"},{i:21,s:1798019938757,e:1798024060151,p:"Mars",t:"Energy & Courage"},{i:22,s:1798024060151,e:1798028181545,p:"Sun",t:"Vitality & Purpose"},{i:23,s:1798028181545,e:1798032302939,p:"Venus",t:"Love & Beauty"}];
+  function upd(){
+    var now = Date.now(), cur = null, i, el;
+    for (i = 0; i < SCHED.length; i++){
+      el = document.getElementById('hr-' + SCHED[i].i);
+      if (el) el.classList.remove('current-hour');
+      if (now >= SCHED[i].s && now < SCHED[i].e) cur = SCHED[i];
+    }
+    var banner = document.getElementById('now-hour');
+    if (cur){
+      el = document.getElementById('hr-' + cur.i);
+      if (el) el.classList.add('current-hour');
+      var mins = Math.max(0, Math.round((cur.e - now) / 60000));
+      if (banner) banner.innerHTML = '\u25CF Now: <strong>' + cur.p + '</strong> hour \u00B7 ' + cur.t + ' \u00B7 ' + mins + ' min left';
+      var num = cur.i < 12 ? cur.i + 1 : cur.i - 11;
+      var per = cur.i < 12 ? 'Day' : 'Night';
+      var pr = document.getElementById('ph-ruler'); if (pr) pr.textContent = 'Ruler: ' + cur.p;
+      var pd = document.getElementById('ph-detail'); if (pd) pd.textContent = 'Hour #' + num + ' \u00B7 ' + per + ' \u00B7 ' + mins + ' min remaining';
+    } else if (banner){
+      banner.textContent = 'Between generation cycles \u2014 reload after the next daily run.';
+    }
+  }
+  upd(); setInterval(upd, 30000);
+})();
+</script>
+
+</body>
+</html>
